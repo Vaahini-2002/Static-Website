@@ -1,0 +1,242 @@
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY BACKGROUND */
+
+.home {
+    background-image: url(background.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+}
+.home1{
+    background-image: url(bg.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+}
+
+/* HEADER */
+.first {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    font-family: 'Gill Sans', sans-serif;
+    font-weight: bold;
+}
+
+/* LOGO */
+.first1 h1 {
+    font-size: 26px;
+}
+
+/* NAVIGATION */
+.first2 {
+    display: flex;
+    gap: 40px;
+}
+
+a {
+    text-decoration: none;
+    font-size: 18px;
+    color: black;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: white;
+}
+
+/* CENTER CARD (COMMON STYLE) */
+.first3,
+.third1,
+.fourth1 {
+    width: 350px;
+    max-width: 90%;
+    margin: 80px auto;
+    padding: 20px;
+    text-align: center;
+    border-radius: 20px;
+    color: white;
+    backdrop-filter: blur(8px);
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.3);
+}
+
+/* TEXT */
+.first4 {
+    line-height: 28px;
+    font-size: 18px;
+}
+
+/* SERVICES TABLE */
+table {
+    margin: auto;
+    font-family: calibri;
+    line-height: 35px;
+}
+
+/* CONTACT TEXT */
+.third {
+    text-align: center;
+    padding: 20px;
+    font-size: 18px;
+}
+
+/* IMAGE GRID (for pictures page if used) */
+/* SECTION TITLE */
+.section-title {
+    text-align: center;
+    margin: 30px 0 10px;
+    font-size: 28px;
+    font-weight: bold;
+    color: black;
+}
+
+/* MAIN GRID CONTAINER */
+.gallery {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 20px;
+}
+
+/* CARD */
+.card {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    
+    /* animation base */
+    transform: translateY(20px);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+}
+
+/* stagger effect (each card delays slightly) */
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+
+/* image smooth zoom */
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* hover zoom */
+.card:hover img {
+    transform: scale(1.1);
+}
+
+/* overlay animation */
+.text {
+    position: absolute;
+    bottom: -50px;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    transition: bottom 0.4s ease;
+}
+
+/* slide text up */
+.card:hover .text {
+    bottom: 0;
+}
+
+/* card lift effect */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+/* TEXT OVERLAY */
+.text {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    font-size: 16px;
+}
+
+/* ========================= */
+/* 📱 MOBILE VIEW */
+/* ========================= */
+
+@media (max-width: 768px) {
+    .home {
+    background-image: url(bgmb1.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+}
+.home1{
+    background-image: url(bgmb1.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+}
+
+    .first {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .first2 {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    a {
+        font-size: 16px;
+    }
+
+    .first3,
+    .third1,
+    .fourth1 {
+        margin: 40px auto;
+        width: 90%;
+    }
+
+    .first4 {
+        font-size: 16px;
+    }
+
+       .gallery {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card img {
+        height: 220px;
+    }
+
+    .section-title {
+        font-size: 22px;
+    }
+}
